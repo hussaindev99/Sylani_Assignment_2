@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Software Requirements Specification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <h1>Software Requirements Specification</h1>
+        <h2>for</h2>
+        <h3>Restaurant QR Code Menu Management System</h3>
+
+        <p class="center">
+            Version 1.0 Approved<br>
+            Prepared by Muhammad Hussain<br>
+            Web & Mobile Application Development<br>
+            January 2026
+        </p>
+
+        <hr>
+
+        <!-- ================= REVISION HISTORY ================= -->
+        <h2>Revision History</h2>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Date</th>
+                <th>Reason for Changes</th>
+                <th>Version</th>
+            </tr>
+            <tr>
+                <td>Muhammad Hussain</td>
+                <td>Jan 2026</td>
+                <td>Initial Draft</td>
+                <td>1.0</td>
+            </tr>
+        </table>
+
+        <!-- ================= 1 INTRODUCTION ================= -->
+        <h2>1. Introduction</h2>
+
+        <h3>1.1 Purpose</h3>
+        <p>
+            The purpose of this Software Requirements Specification (SRS) document is to provide
+            a complete and detailed description of the Restaurant QR Code Menu Management System.
+            This document defines all functional and non-functional requirements required to
+            develop, test, and deploy the system successfully.
+        </p>
+        <p>
+            The system is designed to replace traditional paper-based menus with a modern digital
+            solution using QR codes. By scanning a QR code, customers can instantly view the menu
+            on their mobile devices. This approach improves hygiene, reduces printing costs, and
+            allows restaurants to update menu items in real time.
+        </p>
+        <p>
+            This document will serve as a reference for developers, testers, project managers,
+            and stakeholders throughout the software development lifecycle.
+        </p>
+
+        <h3>1.2 Document Conventions</h3>
+        <p>
+            This document follows the standard IEEE Software Requirements Specification format.
+            All section numbers, headings, and structures are maintained consistently throughout
+            the document. Important terms such as SRS, MVP, and OTP are capitalized for clarity.
+        </p>
+        <p>
+            Functional requirements are uniquely identified using requirement IDs (REQ-1, REQ-2,
+            etc.) to ensure traceability and easy reference during testing and implementation.
+        </p>
+
+        <h3>1.3 Intended Audience and Reading Suggestions</h3>
+        <p>
+            This document is intended for a wide range of audiences including business owners,
+            stakeholders, software developers, quality assurance testers, and UI/UX designers.
+        </p>
+        <p>
+            Business owners and stakeholders should focus on the Introduction and Overall
+            Description sections to understand the system scope and objectives. Developers
+            and testers should carefully read the System Features and Functional Requirements
+            sections.
+        </p>
+
+        <h3>1.4 Project Scope</h3>
+        <p>
+            The Restaurant QR Code Menu Management System is intended for restaurants, cafes,
+            food courts, and similar food service businesses. The system allows restaurant
+            owners to manage menu items digitally while providing customers with a seamless
+            menu browsing experience.
+        </p>
+        <p>
+            The project scope includes QR code generation, digital menu display, admin panel
+            for menu management, user authentication, and secure system access.
+        </p>
+
+        <h3>1.5 References</h3>
+        <ul>
+            <li>Apple Official Website – UI/UX Design Inspiration</li>
+            <li>MIT Learning Management System – Color Scheme Reference</li>
+            <li>Modern SaaS Dashboard Design Guidelines</li>
+        </ul>
+
+        <!-- ================= 2 OVERALL DESCRIPTION ================= -->
+        <h2>2. Overall Description</h2>
+
+        <h3>2.1 Product Perspective</h3>
+        <p>
+            The Restaurant QR Code Menu Management System is a new, self-contained web-based
+            application. It does not depend on any existing restaurant systems and can be
+            deployed independently.
+        </p>
+        <p>
+            The system may later be integrated with point-of-sale (POS) systems or online
+            ordering platforms in future versions.
+        </p>
+
+        <h3>2.2 Product Features</h3>
+        <ul>
+            <li>User registration and authentication</li>
+            <li>QR code-based menu access</li>
+            <li>Menu item management (add, edit, delete)</li>
+            <li>Category-based menu organization</li>
+            <li>Admin dashboard and reporting</li>
+            <li>Secure OTP-based verification</li>
+        </ul>
+
+        <h3>2.3 User Classes and Characteristics</h3>
+        <p><strong>Restaurant Owner:</strong> Uses admin panel to manage menu and prices.</p>
+        <p><strong>Customer:</strong> Scans QR code and views menu.</p>
+        <p><strong>System Admin:</strong> Maintains system security and performance.</p>
+
+        <h3>2.4 Operating Environment</h3>
+        <p>
+            The system will operate as a web-based application accessible via modern browsers.
+            Supported operating systems include Windows, macOS, Linux, Android, and iOS.
+        </p>
+        <p>
+            The application requires an active internet connection and supports responsive
+            design for mobile, tablet, and desktop devices.
+        </p>
+
+        <h3>2.5 Design and Implementation Constraints</h3>
+        <p>
+            The system must follow web security standards. HTTPS protocol is mandatory.
+            Development must follow scalable architecture principles.
+        </p>
+
+        <h3>2.6 User Documentation</h3>
+        <p>
+            User manuals, admin guides, and online help documentation will be provided.
+        </p>
+
+        <h3>2.7 Assumptions and Dependencies</h3>
+        <p>
+            It is assumed that users have smartphones with QR scanning capability.
+            The system depends on stable hosting and email services for OTP delivery.
+        </p>
+
+        <!-- ================= 3 SYSTEM FEATURES ================= -->
+        <h2>3. System Features</h2>
+
+        <h3>3.1 User Registration</h3>
+
+        <h4>3.1.1 Description and Priority</h4>
+        <p>
+            This feature allows restaurant owners to create an account.
+            Priority: High
+        </p>
+
+        <h4>3.1.2 Stimulus/Response Sequences</h4>
+        <p>
+            User enters email and password → System validates input → OTP sent →
+            User verifies OTP → Account created.
+        </p>
+
+        <h4>3.1.3 Functional Requirements</h4>
+        <p>REQ-1: Email must be unique.</p>
+        <p>REQ-2: Password must be at least 8 characters long.</p>
+        <p>REQ-3: Password must include uppercase, lowercase, and numeric characters.</p>
+        <p>REQ-4: OTP must be 6 digits and numeric only.</p>
+        <p>REQ-5: OTP expires after 5 minutes.</p>
+
+        <h3>3.2 User Login</h3>
+
+        <h4>3.2.1 Description and Priority</h4>
+        <p>
+            Allows registered users to log into the system.
+            Priority: High
+        </p>
+
+        <h4>3.2.2 Stimulus/Response Sequences</h4>
+        <p>
+            User enters credentials → System validates → Access granted or error shown.
+        </p>
+
+        <h4>3.2.3 Functional Requirements</h4>
+        <p>REQ-6: Login using email and password.</p>
+        <p>REQ-7: Forgot password option available.</p>
+        <p>REQ-8: Password reset via OTP.</p>
+
+        <h3>3.3 Menu Management</h3>
+
+        <h4>3.3.1 Description and Priority</h4>
+        <p>
+            Allows admin to manage menu items.
+            Priority: High
+        </p>
+
+        <h4>3.3.2 Functional Requirements</h4>
+        <p>REQ-9: Add menu items with name, price, description.</p>
+        <p>REQ-10: Update menu items.</p>
+        <p>REQ-11: Delete menu items.</p>
+
+        <!-- ================= 4 EXTERNAL INTERFACE ================= -->
+        <h2>4. External Interface Requirements</h2>
+
+        <h3>4.1 User Interfaces</h3>
+        <p>
+            Responsive web interface with simple navigation.
+        </p>
+
+        <h3>4.2 Hardware Interfaces</h3>
+        <p>
+            Mobile phones with cameras for QR scanning.
+        </p>
+
+        <h3>4.3 Software Interfaces</h3>
+        <p>
+            Database system and email service integration.
+        </p>
+
+        <h3>4.4 Communications Interfaces</h3>
+        <p>
+            Uses HTTPS protocol for secure data transmission.
+        </p>
+
+        <!-- ================= 5 NONFUNCTIONAL ================= -->
+        <h2>5. Other Nonfunctional Requirements</h2>
+
+        <h3>5.1 Performance Requirements</h3>
+        <p>
+            System must load pages within 3 seconds.
+        </p>
+
+        <h3>5.2 Safety Requirements</h3>
+        <p>
+            Prevent unauthorized access and data leaks.
+        </p>
+
+        <h3>5.3 Security Requirements</h3>
+        <p>
+            Passwords must be encrypted using secure hashing.
+        </p>
+
+        <h3>5.4 Software Quality Attributes</h3>
+        <p>
+            System must be reliable, scalable, and maintainable.
+        </p>
+
+        <!-- ================= 6 OTHER ================= -->
+        <h2>6. Other Requirements</h2>
+        <p>
+            Future support for online ordering and payments.
+        </p>
+
+        <h2>Appendix A: Glossary</h2>
+        <p>OTP: One-Time Password</p>
+
+        <h2>Appendix B: Analysis Models</h2>
+        <p>Data flow diagrams may be added.</p>
+
+        <h2>Appendix C: Issues List</h2>
+        <p>No known issues.</p>
+
+    </div>
+
+</body>
+
+</html>
